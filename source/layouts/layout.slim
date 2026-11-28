@@ -1,13 +1,16 @@
 doctype html
-html
+html lang="en-GB"
   head
     meta charset="utf-8"
     meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"
     title = [ page_title, site_title ].compact.join(" – ")
 
+    meta name="description" content=og_description
+
+    meta property="og:title" content=(page_title || site_title)
     meta property="og:description" content=og_description
 
-    meta property="og:image" content="/images/og_image.jpg"
+    meta property="og:image" content="https://hond.ae#{image_path("og_image.jpg")}"
     meta property="og:image:width" content="963"
     meta property="og:image:height" content="506"
 
@@ -33,7 +36,7 @@ html
 
       - unless home_page?
         p.go-home--bottom
-          a href="/" Back to the table of contents.
+          a href="/" Back to the table of contents
 
     = yield
 

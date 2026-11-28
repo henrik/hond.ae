@@ -3,7 +3,9 @@
 
 javascript:
   const hero = document.images.hero
-  hero.addEventListener("load", () => hero.classList.add("is-loaded"))
+  const showHero = () => hero.classList.add("is-loaded")
+  if (hero.complete) showHero()
+  else hero.addEventListener("load", showHero)
 
 markdown:
 
