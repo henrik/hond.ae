@@ -1,11 +1,5 @@
 .hero
-  = image_tag "hondae.png", alt: "", class: "hero-image", id: "hero"
-
-javascript:
-  const hero = document.images.hero
-  const showHero = () => hero.classList.add("is-loaded")
-  if (hero.complete) showHero()
-  else hero.addEventListener("load", showHero)
+  = image_tag "hondae.png", alt: "", class: "hero-image", onload: "this.classList.add('is-loaded')"
 
 markdown:
 
