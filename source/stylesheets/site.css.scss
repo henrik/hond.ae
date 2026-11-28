@@ -146,9 +146,12 @@ h3 {
 
 h3, li {
   img {
-    max-height: 1em;
+    height: 1em;
+    width: auto;
     display: inline;
-    vertical-align: text-top;
+
+    // Sits just below the baseline, so the icon is centred on capital letters.
+    vertical-align: -0.15em;
   }
 }
 
