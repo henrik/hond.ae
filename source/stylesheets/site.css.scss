@@ -2,16 +2,24 @@ $big-space: 60px;
 $mid-space: 30px;
 $small-space: 20px;
 
+// Above and below each article, and so also below the divider.
+$article-space: 50px;
+
 $charge-yellow: #c4bb00;
 $light-yellow: #ffff9f;
 $gray: #aaa;
 $light-gray: #ccc;
+$lighter-gray: #ddd;
 
 // Darker than the real indicator, to get 3.5:1 contrast against white.
 $indicator-orange: #d96a00;
 
 @mixin large-display {
   @media (min-width: 40em) { @content; }
+}
+
+@mixin wide-display {
+  @media (min-width: 64em) { @content; }
 }
 
 
@@ -107,7 +115,7 @@ li {
 }
 
 article {
-  margin: 50px 0;
+  margin: $article-space 0;
 
   &:target h3 {
     background: $light-yellow;
@@ -155,6 +163,29 @@ h3, li {
   }
 }
 
+.toc {
+  margin-top: $article-space;
+
+  @include wide-display {
+    // Breaks out of the narrow body, staying centred on the page.
+    position: relative;
+    left: 50%;
+    width: 72em;
+    max-width: calc(100vw - #{2 * $mid-space});
+    transform: translateX(-50%);
+
+    columns: 2;
+    column-gap: $big-space;
+  }
+
+  &-section {
+    break-inside: avoid;
+    margin-bottom: 1.5em;
+
+    h3 { margin-top: 0; }
+  }
+}
+
 .page-name-link {
   text-decoration: none;
   border-bottom: 1px solid $light-gray;
@@ -177,7 +208,7 @@ hr {
   margin-top: $mid-space;
   border: 0;
   height: 1px;
-  background: $light-gray;
+  background: $lighter-gray;
   margin-bottom: $mid-space;
 }
 

@@ -9,18 +9,20 @@ markdown:
 
 hr
 
-- [\
-    :"prospective-owner",
-    :"new-owner",
-    :"how-to",
-    :troubleshooting,
-    :reference,
-    :products,
-  ].each do |id|
-  = partial("toc_for_page_with_articles", locals: { id: })
+.toc
+  - [\
+      :"prospective-owner",
+      :"new-owner",
+      :"how-to",
+      :troubleshooting,
+      :reference,
+      :products,
+    ].each do |id|
+    = partial("toc_for_page_with_articles", locals: { id: })
 
-h3 Learn more
-ul
-  li: a href="/rtfm" Read the Fine Manual
-  li: a href="/communities" Communities
-  li: a href="/contact-honda" Contact Honda
+  section.toc-section
+    h3 Learn more
+    ul
+      li: a href="/rtfm" Read the Fine Manual
+      li: a href="/communities" Communities
+      li: a href="/contact-honda" Contact Honda
