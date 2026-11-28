@@ -7,6 +7,9 @@ $light-yellow: #ffff9f;
 $gray: #aaa;
 $light-gray: #ccc;
 
+// Darker than the real indicator, to get 3.5:1 contrast against white.
+$indicator-orange: #d96a00;
+
 @mixin large-display {
   @media (min-width: 40em) { @content; }
 }
@@ -185,6 +188,11 @@ footer {
   margin-top: $big-space;
   opacity: 0.6;
   font-size: 14px;
+}
+
+.orange-indicator {
+  color: $indicator-orange;
+  font-weight: bold;
 }
 
 figcaption {
