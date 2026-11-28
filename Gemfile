@@ -1,7 +1,7 @@
 source 'https://rubygems.org'
 
-ruby '~> 3.1'
+ruby file: '.ruby-version'
 
-gem 'middleman', '~> 4.2'
+gem 'middleman', '~> 4.6'
 gem 'slim'
 gem 'pry'
