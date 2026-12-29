@@ -112,4 +112,24 @@ articles:
     title: You can drive some distance after hitting 0%
     body: |
         In [this test](https://autobest.org/wp-content/uploads/2021/11/Key-Figures-and-indexes-of-ECOBEST-Challenge-2021.pdf?fbclid=IwAR10N3zlaabUWHAgepLKLrbe5Tm0I-7eWe8QV0VNWSsQjriWc-ecE0pSvEs) ([via this page](https://autobest.org/ecobest-challenge-electrified-by-vinfast-technical-backgrounds-and-key-figures-findings-and-interpretation/)), the Honda e Advance could go another 31.8 km (19.8 miles) after showing 0% state of charge. It’s likely bad for the battery to do this regularly, but it could be good to know in an emergency.
+
+        This works because the car keeps a reserve below 0%. It was about 4.9 kWh on a car with 89% battery health, measured via OBD-II ([source](https://morvy.github.io/hondae/guide.html#battery-numbers)).
+
+        Don't rely on it, though. When the battery is nearly empty, the percentage can drop several points at once as the car adjusts to its weakest cell.
+
+  -
+    anchor: regen-when-full
+    title: Regenerative braking is weak when the battery is nearly full
+    body: |
+        This is normal. A nearly full battery can't take much power, so the car slows down less when you lift off the accelerator.
+
+        These are typical regeneration limits reported by three cars via OBD-II, with the battery below 5 °C (cold) and above 15 °C (warm):
+
+        - Below 60% charge: about 110 kW cold, 120–145 kW warm
+        - 60–80%: 50–65 kW cold, about 90 kW warm
+        - 80–90%: 15–25 kW cold, about 45 kW warm
+        - 90–95%: about 10 kW cold, 15–20 kW warm
+        - Above 95%: 7–10 kW
+
+        So a nearly full battery limits regeneration more than a cold one does. These are limits for short peaks. Normal driving uses much less.
 ---
